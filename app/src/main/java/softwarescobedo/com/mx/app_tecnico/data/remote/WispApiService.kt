@@ -8,9 +8,16 @@ import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
 import retrofit2.http.Url
+import retrofit2.http.Body
+import softwarescobedo.com.mx.app_tecnico.data.remote.dto.ComunidadesResponseDto
+import softwarescobedo.com.mx.app_tecnico.data.remote.dto.CrearContratoRequestDto
+import softwarescobedo.com.mx.app_tecnico.data.remote.dto.CrearContratoResponseDto
+import softwarescobedo.com.mx.app_tecnico.data.remote.dto.PaquetesResponseDto
 import softwarescobedo.com.mx.app_tecnico.data.remote.dto.ResolveTicketResponseDto
 import softwarescobedo.com.mx.app_tecnico.data.remote.dto.TicketDetailResponseDto
 import softwarescobedo.com.mx.app_tecnico.data.remote.dto.TicketsResponseDto
+
+import softwarescobedo.com.mx.app_tecnico.data.remote.dto.ServiciosExtraResponseDto
 
 interface WispApiService {
 
@@ -44,4 +51,37 @@ interface WispApiService {
         @Part("descripcion") descripcion: RequestBody,
         @Part evidencias: List<MultipartBody.Part>
     ): Response<ResolveTicketResponseDto>
+
+    /**
+     * Petición GET a la API de obtener paquetes.
+     */
+    @GET
+    suspend fun getPaquetes(
+        @Url fullUrl: String
+    ): Response<PaquetesResponseDto>
+
+    /**
+     * Petición GET a la API de obtener comunidades.
+     */
+    @GET
+    suspend fun getComunidades(
+        @Url fullUrl: String
+    ): Response<ComunidadesResponseDto>
+
+    /**
+     * Petición GET a la API de obtener servicios extra.
+     */
+    @GET
+    suspend fun getServiciosExtra(
+        @Url fullUrl: String
+    ): Response<ServiciosExtraResponseDto>
+
+    /**
+     * Petición POST JSON a la API para registrar un nuevo contrato.
+     */
+    @POST
+    suspend fun crearContrato(
+        @Url fullUrl: String,
+        @Body request: CrearContratoRequestDto
+    ): Response<CrearContratoResponseDto>
 }

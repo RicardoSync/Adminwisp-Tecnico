@@ -66,6 +66,69 @@ object ApiUrlBuilder {
     }
 
     /**
+     * Construye la URL para obtener la lista de paquetes.
+     * Ejemplo: https://{urlbase}/api/get_paquetes.php?token={token}&subdominio={subdominio}&id_usuario={id}
+     */
+    fun buildPaquetesUrl(
+        baseUrl: String,
+        subdominio: String,
+        token: String,
+        idUsuario: String
+    ): String {
+        val formattedBase = formatBaseUrl(baseUrl)
+        val cleanSub = subdominio.trim().replace("\\s+".toRegex(), "")
+        val cleanTok = token.trim().replace("\\s+".toRegex(), "")
+        val cleanUser = idUsuario.trim().replace("\\s+".toRegex(), "")
+
+        return "${formattedBase}api/get_paquetes.php?token=$cleanTok&subdominio=$cleanSub&id_usuario=$cleanUser"
+    }
+
+    /**
+     * Construye la URL para obtener la lista de comunidades.
+     * Ejemplo: https://{urlbase}/api/get_comunidad.php?token={token}&subdominio={subdominio}&id_usuario={id}
+     */
+    fun buildComunidadUrl(
+        baseUrl: String,
+        subdominio: String,
+        token: String,
+        idUsuario: String
+    ): String {
+        val formattedBase = formatBaseUrl(baseUrl)
+        val cleanSub = subdominio.trim().replace("\\s+".toRegex(), "")
+        val cleanTok = token.trim().replace("\\s+".toRegex(), "")
+        val cleanUser = idUsuario.trim().replace("\\s+".toRegex(), "")
+
+        return "${formattedBase}api/get_comunidad.php?token=$cleanTok&subdominio=$cleanSub&id_usuario=$cleanUser"
+    }
+
+    /**
+     * Construye la URL para obtener la lista de servicios extra.
+     * Ejemplo: https://{urlbase}/api/get_servicios_extra.php?token={token}&subdominio={subdominio}&id_usuario={id}
+     */
+    fun buildServiciosExtraUrl(
+        baseUrl: String,
+        subdominio: String,
+        token: String,
+        idUsuario: String
+    ): String {
+        val formattedBase = formatBaseUrl(baseUrl)
+        val cleanSub = subdominio.trim().replace("\\s+".toRegex(), "")
+        val cleanTok = token.trim().replace("\\s+".toRegex(), "")
+        val cleanUser = idUsuario.trim().replace("\\s+".toRegex(), "")
+
+        return "${formattedBase}api/get_servicios_extra.php?token=$cleanTok&subdominio=$cleanSub&id_usuario=$cleanUser"
+    }
+
+    /**
+     * Construye la URL para crear un contrato.
+     * Ejemplo: https://{urlbase}/api/crear_contrato.php
+     */
+    fun buildCrearContratoUrl(baseUrl: String): String {
+        val formattedBase = formatBaseUrl(baseUrl)
+        return "${formattedBase}api/crear_contrato.php"
+    }
+
+    /**
      * Construye la URL completa de una imagen o archivo de evidencia adjunto a un ticket.
      * Ejemplo: https://demo.miwispro.net/assets/uploads/tickets/ticket_ext_6a630630804ee9.73444473.png
      */

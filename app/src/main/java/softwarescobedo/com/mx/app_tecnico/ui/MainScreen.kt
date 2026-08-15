@@ -33,6 +33,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import softwarescobedo.com.mx.app_tecnico.ui.navigation.Screen
 import softwarescobedo.com.mx.app_tecnico.ui.screens.AjustesScreen
+import softwarescobedo.com.mx.app_tecnico.ui.screens.CrearContratoScreen
 import softwarescobedo.com.mx.app_tecnico.ui.screens.DetalleTicketScreen
 import softwarescobedo.com.mx.app_tecnico.ui.screens.HomeScreen
 import softwarescobedo.com.mx.app_tecnico.ui.screens.ListaScreen
@@ -118,6 +119,7 @@ fun MainScreen(
                                 text = when (screen) {
                                     Screen.Home -> "Home"
                                     Screen.Lista -> "Lista"
+                                    Screen.Contratos -> "Contratos"
                                     Screen.Ajustes -> "Ajustes"
                                     else -> screen.title
                                 },
@@ -150,6 +152,11 @@ fun MainScreen(
                         navController.navigate(Screen.DetalleTicket.createRoute(ticketId))
                     },
                     onNavigateToAjustes = { navController.navigate(Screen.Ajustes.route) }
+                )
+            }
+            composable(Screen.Contratos.route) {
+                CrearContratoScreen(
+                    snackbarHostState = snackbarHostState
                 )
             }
             composable(Screen.Ajustes.route) {

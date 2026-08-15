@@ -137,10 +137,22 @@ class TicketRepository {
             val bytes = inputStream.readBytes()
             inputStream.close()
 
-            val mimeType = contentResolver.getType(uri) ?: "image/jpeg"
+            val rawMimeType = contentResolver.getType(uri) ?: "image/jpeg"
+            val mimeType = if (rawMimeType.equals("image/jpg", ignoreCase = true)) {
+                "image/jpeg"
+            } else {
+                rawMimeType
+            }
+
             val requestFile = bytes.toRequestBody(mimeType.toMediaTypeOrNull())
 
-            val filename = "evidencia_${System.currentTimeMillis()}.jpg"
+            val extension = when {
+                mimeType.contains("png", ignoreCase = true) -> "png"
+                mimeType.contains("webp", ignoreCase = true) -> "webp"
+                else -> "jpeg"
+            }
+
+            val filename = "evidencia_${System.currentTimeMillis()}.$extension"
             MultipartBody.Part.createFormData(partName, filename, requestFile)
         } catch (e: Exception) {
             null
