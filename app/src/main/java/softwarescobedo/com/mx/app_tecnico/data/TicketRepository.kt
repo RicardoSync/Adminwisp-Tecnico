@@ -134,23 +134,19 @@ class TicketRepository {
         return try {
             val contentResolver = context.contentResolver
             val inputStream = contentResolver.openInputStream(uri) ?: return null
-            val bytes = inputStream.readBytes()
+            
+            val bitmap = android.graphics.BitmapFactory.decodeStream(inputStream)
             inputStream.close()
+            
+            if (bitmap == null) return null
+            
+            val outputStream = java.io.ByteArrayOutputStream()
+            bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, outputStream)
+            val bytes = outputStream.toByteArray()
 
-            val rawMimeType = contentResolver.getType(uri) ?: "image/jpeg"
-            val mimeType = if (rawMimeType.equals("image/jpg", ignoreCase = true)) {
-                "image/jpeg"
-            } else {
-                rawMimeType
-            }
-
+            val mimeType = "image/jpeg"
             val requestFile = bytes.toRequestBody(mimeType.toMediaTypeOrNull())
-
-            val extension = when {
-                mimeType.contains("png", ignoreCase = true) -> "png"
-                mimeType.contains("webp", ignoreCase = true) -> "webp"
-                else -> "jpeg"
-            }
+            val extension = "jpeg"
 
             val filename = "evidencia_${System.currentTimeMillis()}.$extension"
             MultipartBody.Part.createFormData(partName, filename, requestFile)
